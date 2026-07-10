@@ -1,0 +1,36 @@
+{
+  "name": "banking-app-server",
+  "version": "1.0.0",
+  "description": "GraphQL Apollo Server for Basic Banking System",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "db:migrate": "prisma migrate dev",
+    "db:generate": "prisma generate",
+    "db:studio": "prisma studio",
+    "db:seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "@apollo/server": "^4.11.0",
+    "@prisma/client": "^5.22.0",
+    "bcryptjs": "^2.4.3",
+    "decimal.js": "^10.4.3",
+    "dotenv": "^16.4.5",
+    "graphql": "^16.9.0",
+    "jsonwebtoken": "^9.0.2",
+    "validator": "^13.12.0"
+  },
+  "devDependencies": {
+    "prisma": "^5.22.0"
+  },
+  "keywords": [
+    "banking",
+    "graphql",
+    "apollo",
+    "prisma",
+    "postgresql"
+  ],
+  "license": "MIT"
+}

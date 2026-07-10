@@ -1,0 +1,138 @@
+<div class="loan-review-container" *ngIf="loanApplication">
+  <h2>Loan Application Review</h2>
+  
+  <div *ngIf="submitted" class="success-message">
+    <h3>Review Submitted Successfully!</h3>
+    <p>Application status has been updated.</p>
+    <p>Redirecting to status page...</p>
+  </div>
+
+  <div *ngIf="!submitted" class="review-content">
+    <!-- Application Details -->
+    <div class="application-details">
+      <h3>Application Details</h3>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <label>Application ID:</label>
+          <span>{{ loanApplication.id }}</span>
+        </div>
+        <div class="detail-item">
+          <label>Applicant Name:</label>
+          <span>{{ loanApplication.applicantName }}</span>
+        </div>
+        <div class="detail-item">
+          <label>Email:</label>
+          <span>{{ loanApplication.applicantEmail }}</span>
+        </div>
+        <div class="detail-item">
+          <label>Phone:</label>
+          <span>{{ loanApplication.applicantPhone }}</span>
+        </div>
+        <div class="detail-item">
+          <label>Loan Amount:</label>
+          <span>${{ loanApplication.loanAmount.toLocaleString() }}</span>
+        </div>
+        <div class="detail-item">
+          <label>Loan Purpose:</label>
+          <span>{{ loanApplication.loanPurpose }}</span>
+        </div>
+        <div class="detail-item">
+          <label>Annual Income:</label>
+          <span>${{ loanApplication.income.toLocaleString() }}</span>
+        </div>
+        <div class="detail-item">
+          <label>Employment Status:</label>
+          <span>{{ loanApplication.employmentStatus | titlecase }}</span>
+        </div>
+        <div class="detail-item">
+          <label>Credit Score:</label>
+          <span [class]="'credit-score ' + getCreditScoreClass(loanApplication.creditScore)">
+            {{ loanApplication.creditScore }}
+          </span>
+        </div>
+        <div class="detail-item">
+          <label>Application Date:</label>
+          <span>{{ loanApplication.applicationDate | date:'medium' }}</span>
+        </div>
+        <div class="detail-item">
+          <label>Current Status:</label>
+          <span [style.color]="getStatusColor(loanApplication.status)">
+            {{ loanApplication.status | titlecase }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review Form -->
+    <div class="review-form">
+      <h3>Review Decision</h3>
+      <form (ngSubmit)="submitReview()">
+        <div class="form-group">
+          <label for="reviewerName">Reviewer Name *</label>
+          <input 
+            type="text" 
+            id="reviewerName" 
+            [(ngModel)]="review.reviewerName" 
+            name="reviewerName" 
+            required
+            placeholder="Enter your name">
+        </div>
+
+        <div class="form-group">
+          <label for="riskAssessment">Risk Assessment *</label>
+          <select 
+            id="riskAssessment" 
+            [(ngModel)]="review.riskAssessment" 
+            name="riskAssessment" 
+            required>
+            <option *ngFor="let level of riskLevels" [value]="level">
+              {{ level | titlecase }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="decision">Decision *</label>
+          <div class="decision-buttons">
+            <label class="decision-option">
+              <input 
+                type="radio" 
+                [(ngModel)]="review.decision" 
+                name="decision" 
+                value="approve">
+              <span class="approve">Approve</span>
+            </label>
+            <label class="decision-option">
+              <input 
+                type="radio" 
+                [(ngModel)]="review.decision" 
+                name="decision" 
+                value="reject">
+              <span class="reject">Reject</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="comments">Comments *</label>
+          <textarea 
+            id="comments" 
+            [(ngModel)]="review.comments" 
+            name="comments" 
+            required
+            rows="4"
+            placeholder="Enter your review comments..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" [disabled]="!isFormValid()" class="submit-btn">
+            Submit Review
+          </button>
+          <button type="button" (click)="goBack()" class="cancel-btn">
+            Back to Status
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

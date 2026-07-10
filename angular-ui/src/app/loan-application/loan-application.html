@@ -1,0 +1,121 @@
+<div class="loan-application-container">
+  <h2>Loan Application</h2>
+  
+  <div *ngIf="submitted" class="success-message">
+    <h3>Application Submitted Successfully!</h3>
+    <p>Your Application ID: <strong>{{ applicationId }}</strong></p>
+    <p>Redirecting to status page...</p>
+  </div>
+
+  <form *ngIf="!submitted" (ngSubmit)="submitApplication()" class="loan-form">
+    <div class="form-section">
+      <h3>Personal Information</h3>
+      <div class="form-group">
+        <label for="applicantName">Full Name *</label>
+        <input 
+          type="text" 
+          id="applicantName" 
+          [(ngModel)]="application.applicantName" 
+          name="applicantName" 
+          required
+          placeholder="Enter your full name">
+      </div>
+
+      <div class="form-group">
+        <label for="applicantEmail">Email Address *</label>
+        <input 
+          type="email" 
+          id="applicantEmail" 
+          [(ngModel)]="application.applicantEmail" 
+          name="applicantEmail" 
+          required
+          placeholder="Enter your email">
+      </div>
+
+      <div class="form-group">
+        <label for="applicantPhone">Phone Number *</label>
+        <input 
+          type="tel" 
+          id="applicantPhone" 
+          [(ngModel)]="application.applicantPhone" 
+          name="applicantPhone" 
+          required
+          placeholder="Enter your phone number">
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Financial Information</h3>
+      <div class="form-group">
+        <label for="loanAmount">Loan Amount ($) *</label>
+        <input 
+          type="number" 
+          id="loanAmount" 
+          [(ngModel)]="application.loanAmount" 
+          name="loanAmount" 
+          required
+          min="1000"
+          placeholder="Enter loan amount">
+      </div>
+
+      <div class="form-group">
+        <label for="loanPurpose">Loan Purpose *</label>
+        <input 
+          type="text" 
+          id="loanPurpose" 
+          [(ngModel)]="application.loanPurpose" 
+          name="loanPurpose" 
+          required
+          placeholder="e.g., Home purchase, Business, Education">
+      </div>
+
+      <div class="form-group">
+        <label for="income">Annual Income ($) *</label>
+        <input 
+          type="number" 
+          id="income" 
+          [(ngModel)]="application.income" 
+          name="income" 
+          required
+          min="0"
+          placeholder="Enter your annual income">
+      </div>
+
+      <div class="form-group">
+        <label for="creditScore">Credit Score (300-850) *</label>
+        <input 
+          type="number" 
+          id="creditScore" 
+          [(ngModel)]="application.creditScore" 
+          name="creditScore" 
+          required
+          min="300"
+          max="850"
+          placeholder="Enter your credit score">
+      </div>
+
+      <div class="form-group">
+        <label for="employmentStatus">Employment Status *</label>
+        <select 
+          id="employmentStatus" 
+          [(ngModel)]="application.employmentStatus" 
+          name="employmentStatus" 
+          required>
+          <option value="">Select employment status</option>
+          <option *ngFor="let status of employmentStatuses" [value]="status">
+            {{ status | titlecase }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="!isFormValid()" class="submit-btn">
+        Submit Application
+      </button>
+      <button type="button" (click)="resetForm()" class="reset-btn">
+        Reset Form
+      </button>
+    </div>
+  </form>
+</div>

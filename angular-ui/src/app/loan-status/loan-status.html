@@ -1,0 +1,136 @@
+<div class="loan-status-container">
+  <h2>Loan Application Status</h2>
+  
+  <!-- Single Application View -->
+  <div *ngIf="loanApplication" class="single-application">
+    <div class="status-header" [style.background-color]="getStatusColor(loanApplication.status)">
+      <span class="status-icon">{{ getStatusIcon(loanApplication.status) }}</span>
+      <div class="status-info">
+        <h3>{{ loanApplication.status | titlecase }}</h3>
+        <p>Application ID: {{ loanApplication.id }}</p>
+      </div>
+    </div>
+
+    <div class="application-details">
+      <div class="detail-section">
+        <h4>Applicant Information</h4>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <label>Name:</label>
+            <span>{{ loanApplication.applicantName }}</span>
+          </div>
+          <div class="detail-item">
+            <label>Email:</label>
+            <span>{{ loanApplication.applicantEmail }}</span>
+          </div>
+          <div class="detail-item">
+            <label>Phone:</label>
+            <span>{{ loanApplication.applicantPhone }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4>Loan Details</h4>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <label>Amount:</label>
+            <span>${{ loanApplication.loanAmount.toLocaleString() }}</span>
+          </div>
+          <div class="detail-item">
+            <label>Purpose:</label>
+            <span>{{ loanApplication.loanPurpose }}</span>
+          </div>
+          <div class="detail-item">
+            <label>Income:</label>
+            <span>${{ loanApplication.income.toLocaleString() }}/year</span>
+          </div>
+          <div class="detail-item">
+            <label>Employment:</label>
+            <span>{{ loanApplication.employmentStatus | titlecase }}</span>
+          </div>
+          <div class="detail-item">
+            <label>Credit Score:</label>
+            <span [class]="'credit-score ' + getCreditScoreClass(loanApplication.creditScore)">
+              {{ loanApplication.creditScore }}
+            </span>
+          </div>
+          <div class="detail-item">
+            <label>Applied Date:</label>
+            <span>{{ loanApplication.applicationDate | date:'medium' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section" *ngIf="reviews.length > 0">
+        <h4>Review History</h4>
+        <div class="reviews-list">
+          <div *ngFor="let review of reviews" class="review-item">
+            <div class="review-header">
+              <span class="reviewer">{{ review.reviewerName }}</span>
+              <span class="review-date">{{ review.reviewDate | date:'short' }}</span>
+            </div>
+            <div class="review-decision">
+              <span [class]="'decision ' + review.decision">
+                {{ review.decision | titlecase }}
+              </span>
+              <span [class]="'risk ' + getRiskClass(review.riskAssessment)">
+                {{ review.riskAssessment | titlecase }} Risk
+              </span>
+            </div>
+            <p class="review-comments">{{ review.comments }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button *ngIf="loanApplication.status === 'pending' || loanApplication.status === 'under_review'" 
+              (click)="goToReview(loanApplication.id)" 
+              class="review-btn">
+        Review Application
+      </button>
+      <button (click)="goToApplication()" class="new-app-btn">
+        New Application
+      </button>
+    </div>
+  </div>
+
+  <!-- All Applications View -->
+  <div *ngIf="!loanApplication" class="all-applications">
+    <div class="applications-header">
+      <h3>All Applications</h3>
+      <button (click)="goToApplication()" class="new-app-btn">
+        New Application
+      </button>
+    </div>
+
+    <div *ngIf="allApplications.length === 0" class="no-applications">
+      <p>No applications found. Submit your first application!</p>
+      <button (click)="goToApplication()" class="new-app-btn">
+        Submit Application
+      </button>
+    </div>
+
+    <div *ngIf="allApplications.length > 0" class="applications-list">
+      <div *ngFor="let app of allApplications" class="application-card" 
+           (click)="router.navigate(['/status', app.id])">
+        <div class="card-header" [style.background-color]="getStatusColor(app.status)">
+          <span class="status-icon">{{ getStatusIcon(app.status) }}</span>
+          <span class="status-text">{{ app.status | titlecase }}</span>
+        </div>
+        <div class="card-body">
+          <h4>{{ app.applicantName }}</h4>
+          <p><strong>Amount:</strong> ${{ app.loanAmount.toLocaleString() }}</p>
+          <p><strong>Purpose:</strong> {{ app.loanPurpose }}</p>
+          <p><strong>Applied:</strong> {{ app.applicationDate | date:'short' }}</p>
+          <p><strong>Credit Score:</strong> 
+            <span [class]="'credit-score ' + getCreditScoreClass(app.creditScore)">
+              {{ app.creditScore }}
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
